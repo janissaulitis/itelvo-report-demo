@@ -330,7 +330,8 @@ td {{ border-bottom:1px solid var(--line); padding:5px 4px; vertical-align:top; 
 .muted {{ color:var(--ink2); font-size:8.5pt; }}
 .srcs {{ display:grid; grid-template-columns:repeat(3,1fr) 1.2fr; gap:8px; }}
 .src {{ background:var(--tint); border-radius:8px; padding:7px 9px; }} .s-name {{ font-weight:bold; font-size:9pt; }} .s-num {{ font-size:9pt; }}
-.ok {{ background:#e8f5ec; }} footer {{ margin-top:10px; color:var(--ink2); font-size:8pt; border-top:1px solid var(--line); padding-top:5px; }}
+.ok {{ background:#e8f5ec; }}
+@media (max-width: 600px) {{ .kpis {{ grid-template-columns:1fr 1fr; }} .grid2 {{ grid-template-columns:1fr; }} .srcs {{ grid-template-columns:1fr 1fr; }} header {{ flex-direction:column; align-items:flex-start; }} }} footer {{ margin-top:10px; color:var(--ink2); font-size:8pt; border-top:1px solid var(--line); padding-top:5px; }}
 </style></head><body><div class="wrap">
 <header><div><h1>Support team weekly briefing</h1>
 <div class="sub">Week {week:%d}–{week_end:%d %B %Y} · {len(rows)} agents</div></div>
