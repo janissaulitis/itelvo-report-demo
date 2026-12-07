@@ -5,3 +5,4 @@
 - 2026-12-07: Timestamps without a time are held back, not guessed (caught an export bug this way).
 - 2026-12-07: A failed self-check stops publishing; nothing half-built reaches managers.
 - 2026-12-07: Private repo; all demo data invented. Windows launcher for offline use, Streamlit Community Cloud as online backup.
+- 2026-12-07: Added a GitHub Action that opens the app every 6 hours so it does not fall asleep before a demo.
