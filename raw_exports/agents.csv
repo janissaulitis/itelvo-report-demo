@@ -1,0 +1,16 @@
+Agent_ID,Name,Team_lead,Shift,Language
+A01,Amber,Lead North,Day,EN
+A02,Boris,Lead North,Day,DE
+A03,Celia,Lead North,Evening,LV
+A04,Dario,Lead North,Evening,RU
+A05,Elin,Lead North,Night,EN
+A06,Felix,Lead South,Day,IT
+A07,Greta,Lead South,Day,EN
+A08,Hugo,Lead South,Evening,PL
+A09,Ines,Lead South,Evening,DE
+A10,Jonas,Lead South,Night,EN
+A11,Kira,Lead East,Day,RU
+A12,Lukas,Lead East,Day,EN
+A13,Mira,Lead East,Evening,GR
+A14,Nils,Lead East,Evening,LV
+A15,Olga,Lead East,Night,EN
