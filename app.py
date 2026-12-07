@@ -21,7 +21,7 @@ st.caption("DEMO · all data invented · raw files are never edited")
 
 SHEET_URL = "https://docs.google.com/spreadsheets/d/1Op-Ypzm9im0i395gS-8AoJD7yfjUwMxImQtA8PPQ7js/edit?usp=sharing"  # link to the Google Sheet prototype (view-only)
 if SHEET_URL:
-    st.link_button("Open the Google Sheet prototype (numbers checked by hand)", SHEET_URL)
+    st.link_button("Google Sheet prototype", SHEET_URL)
 
 use_demo = st.toggle("Use the demo files", value=True)
 uploads = {}
