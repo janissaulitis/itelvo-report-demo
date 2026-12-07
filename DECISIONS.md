@@ -6,3 +6,4 @@
 - 2026-12-07: A failed self-check stops publishing; nothing half-built reaches managers.
 - 2026-12-07: Private repo; all demo data invented. Windows launcher for offline use, Streamlit Community Cloud as online backup.
 - 2026-12-07: Added a GitHub Action that opens the app every 6 hours so it does not fall asleep before a demo.
+- 2026-12-07: App shows the raw exports as they arrive, and the held-back rows next to their original raw rows, so the cleaning can be checked by eye.

@@ -348,7 +348,7 @@ td {{ border-bottom:1px solid var(--line); padding:5px 4px; vertical-align:top; 
 <div class="muted" style="margin-top:3px">Flags are prompts for the team lead to check, not verdicts.</div>
 <h2>Data health: three sources, one report</h2>
 <div class="srcs">{src}<div class="src ok"><div class="s-name">Automatic checks</div><div class="s-num">{passed} of {len(checks)} PASS</div>
-<div class="muted">{issues_week} rows held back this week, listed with reasons</div></div></div>
+<div class="muted">{issues_week} row{"" if issues_week == 1 else "s"} held back this week, listed with reasons</div></div></div>
 <footer>Generated automatically by build_report.py on {generated:%d.%m.%Y %H:%M} from raw exports. Raw files archived unchanged; every number traces back to a row.</footer>
 </div></body></html>"""
 

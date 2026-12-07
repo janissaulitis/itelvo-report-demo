@@ -19,12 +19,36 @@ st.set_page_config(page_title="Weekly support report", layout="wide")
 st.title("Weekly support report")
 st.caption("DEMO · all data invented · raw files are never edited")
 
+SHEET_URL = ""  # link to the Google Sheet prototype (view-only)
+if SHEET_URL:
+    st.link_button("Open the Google Sheet version", SHEET_URL)
+
 use_demo = st.toggle("Use the demo files", value=True)
 uploads = {}
 if not use_demo:
     cols = st.columns(3)
     for col, (name, label) in zip(cols, FILES.items()):
         uploads[name] = col.file_uploader(label, type="csv", key=name)
+
+def raw_frames():
+    frames = {}
+    for name in FILES:
+        if use_demo:
+            frames[name] = pd.read_csv(HERE / "raw_exports" / name, dtype=str, keep_default_na=False)
+        elif uploads.get(name) is not None:
+            frames[name] = pd.read_csv(uploads[name], dtype=str, keep_default_na=False)
+    return frames
+
+with st.expander("Raw exports: the data exactly as it arrives", expanded=False):
+    frames = raw_frames()
+    if not frames:
+        st.info("Upload files to see them here.")
+    else:
+        tabs = st.tabs([FILES[n] for n in frames])
+        for tab, (name, df) in zip(tabs, frames.items()):
+            with tab:
+                st.caption(f"{len(df):,} rows · nothing here is edited")
+                st.dataframe(df, hide_index=True, use_container_width=True, height=320)
 
 if st.button("Build report", type="primary"):
     work = Path(tempfile.mkdtemp())
@@ -66,10 +90,19 @@ if "result" in st.session_state:
     c3.download_button("Data issues (CSV)", (out / "data_issues.csv").read_bytes(), "data_issues.csv")
 
     st.subheader("Manager briefing")
-    st.components.v1.html((out / "manager_briefing.html").read_text(encoding="utf-8"), height=1150, scrolling=True)
+    st.components.v1.html((out / "manager_briefing.html").read_text(encoding="utf-8"), height=1020, scrolling=True)
     with st.expander("Self-checks"):
         st.dataframe(checks, hide_index=True, use_container_width=True)
-    with st.expander("Rows held back"):
+    with st.expander("Rows held back, with the original raw rows"):
         st.dataframe(issues, hide_index=True, use_container_width=True)
+        frames = raw_frames()
+        for src in issues["Source"].unique():
+            if src in frames:
+                rows = sorted(issues.loc[issues["Source"] == src, "Row"].astype(int))
+                st.caption(f"{FILES[src]}: the {len(rows)} problem rows exactly as they arrived")
+                raw_rows = frames[src].iloc[[r - 2 for r in rows]].copy()
+                raw_rows.insert(0, "Row", rows)
+                raw_rows.insert(1, "Issue", issues.loc[issues["Source"] == src, "Issue"].values)
+                st.dataframe(raw_rows, hide_index=True, use_container_width=True)
     with st.expander("All weeks, per agent"):
         st.dataframe(report, hide_index=True, use_container_width=True)
